@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知行 · 学习行为分析与个性化系统</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#192e46;font:14px/1.6 "Microsoft YaHei",sans-serif;--green:#067d74;--line:#e6ebf2}
+header{background:#102c44;color:white}.wrap,main{width:min(1160px,94%);margin:auto}.row,.wrap,nav,.group,button,.logo{display:flex;align-items:center;gap:12px}.row{justify-content:space-between}.wrap{height:74px;gap:42px}.logo{font-weight:bold;font-size:22px}.logo small{font-weight:400;font-size:15px;border-left:1px solid #ffffff40;padding-left:14px;color:#dfeaf3}nav{height:100%}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #dbe3ec;border-radius:8px;padding:8px 14px;cursor:pointer}input{cursor:text;width:158px}button:hover,select:hover{color:var(--green);border-color:#73bcb1}nav button{border:0;border-radius:0;background:none;height:100%;color:#cad5de;gap:8px}nav button:hover,nav .on{color:white;box-shadow:inset 0 -3px #43d5bd;background:#ffffff0a}.badge{margin-left:auto;color:#ace8dd;background:#ffffff0d;border-radius:24px;padding:5px 13px;font-size:13px}
+main{padding:28px 0}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:17px}p,small,footer,.muted{color:#66788d}p{margin-top:5px}small,footer{font-size:13px}.cards,.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin:22px 0}.pair{grid-template-columns:1fr 1fr}.card,section{background:white;border-radius:14px;border:1px solid var(--line);box-shadow:0 3px 9px #102c4404;overflow:hidden}.card,.pad,article{padding:20px 23px}.card{position:relative}.card b{font:700 32px/1.3 Arial;display:inline-block;margin-top:9px}.card small{margin-left:7px}.icon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--c) 10%,white);color:var(--c);flex:none}.card .icon{position:absolute;right:19px;top:20px}.track{height:6px;background:#edf2f6;border-radius:9px;overflow:hidden;width:82px}.track i{display:block;height:100%;border-radius:9px;background:var(--c)}.card .track{margin-top:12px;width:100%;height:4px}.solid,.solid:hover{color:white;background:var(--green);border-color:var(--green)}.solid:hover{background:#005f57}.link{border:none;color:var(--green);padding:3px 0;gap:6px;font-weight:600;background:none}.link:hover{text-decoration:underline}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}td,th{padding:15px 22px;border-bottom:1px solid var(--line)}th{background:#f6f8fb;font-size:13px;color:#566a80;font-weight:500;padding-block:12px}tbody tr:hover{background:#f5fcfa}.tag{font-size:13px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,white);padding:5px 10px;border-radius:6px}.yes{color:#00796f}.yes:before{content:'●';font-size:10px;margin-right:5px}.bars{display:grid;grid-template-columns:108px 1fr 90px;gap:14px;align-items:center;margin-top:16px}.bars .track{width:100%;height:11px}.bars b{text-align:right}.step{display:flex;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.step:last-child{border:none;padding-bottom:0}.step button{margin-left:auto;white-space:nowrap}.step strong{font-size:16px}.step .icon{--c:#00847c;font-weight:bold}dialog{width:min(480px,95%);border:0;border-radius:16px;padding:26px;color:inherit}dialog::backdrop{background:#11294166}dialog input{display:block;width:100%;margin:5px 0 14px}footer{text-align:center;margin:22px}button:disabled{opacity:.4;cursor:default}.pages button{padding:4px 10px}.note{background:#eef9f7;padding:12px 16px;border-radius:8px;color:#14685f;margin-top:14px}
+@media(max-width:980px){.logo small{display:none}.wrap{gap:9px}.row,.group{flex-wrap:wrap}.cards{grid-template-columns:repeat(2,1fr)}.pair{grid-template-columns:1fr}}
+@media(max-width:700px){.wrap{height:auto;flex-wrap:wrap;padding-top:13px}nav{order:3;width:100%;justify-content:space-between;gap:0}nav button{padding:12px 3px;gap:3px}.pad,.card,article{padding:13px}.cards{gap:9px}.card b{font-size:25px}.card .icon{width:25px;height:25px;right:9px;top:11px}.step{flex-wrap:wrap}.step button{margin:0}.bars{gap:6px;grid-template-columns:96px 1fr 82px}.group{gap:7px}input{width:135px}select{padding:8px}main{padding:17px 0}td,th{padding:12px}h1{font-size:23px}td:last-child,th:last-child{position:sticky;right:0;background:white;box-shadow:-3px 0 5px #1231}}
+</style>
+<header><div class="wrap"><div class="logo"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#62e6d2" d="M1 10 18 1 35 10 18 19Z"/><path fill="#18afa8" d="m2 16 16 8 16-8v6l-16 8-16-8Z"/><path fill="#a5f3df" d="M3 25 18 33 33 25 18 36Z"/></svg>知行<small>学习行为分析系统</small></div><nav></nav><span class="badge">●　模拟数据</span></div></header>
+<main></main><dialog></dialog>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
+const icons=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M12 3 2 21h20L12 3z M12 10v4m0 3v.2','M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v6l4 2','M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 .01 0M17 4q6 3 0 7m1 4q4 1 4 6','M5 3h14v18H5z M9 8h6M9 12h6M9 16h3','M3 12h5l3-9 4 18 2-9h4','M5 12h14m-6-6 6 6-6 6']
+function icon(i){return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'}
+const titles=['课程概览','预警名单','阶段回顾'],types=['任务拖延','参与不足','掌握薄弱','双重不足','证据不足','暂无明显薄弱项'],colors=['#bb600c','#3769c4','#8255bb','#c64b58','#61748b','#008279']
+const paths=[[1,2,3],[4,5,6],[7,8,9],[10,8,9],[11,12,13],[12,4,3]]
+const resources=[null,
+['截止时间清单','整理未交作业，确认补交期限','作业名称|原截止日|可补交时间','每项作业都有明确的处理日期'],
+['任务拆分表','将积压的作业拆成小任务','作业|具体步骤|预计用时','每一步都能独立完成并检查'],
+['提交自查表','核对文件和平台提交状态','作业名称|文件版本|提交回执','确认平台已收到正确版本'],
+['任务清单','选定下一次学习的具体内容','学习单元|优先任务|预期成果','列出一项今天能完成的任务'],
+['本周进度计划','为本周任务安排固定时段','日期|学习时段|任务','每项任务都有开始和结束时间'],
+['每日完成记录表','记录实际学习进度','日期|完成内容|剩余任务','每天记录一项可核实的学习成果'],
+['错题分析指南','找出失分原因','题目|错误原因|对应知识点','能说明错误发生在哪一步'],
+['订正示例','按示例重做错题。例：求平均数时漏除项数，改为总和除以项数','原做法|修正步骤|验证结果','独立复述正确步骤并核对结果'],
+['自测练习','合上笔记解释概念，再独立重做一道同类题','概念解释|解题过程|核对结果','能独立答对并解释理由'],
+['短期任务计划表','先恢复学习节奏，再复习薄弱内容','开始时间|复习主题|练习量','完成一次定时复习和一道练习'],
+['待核任务清单','核实缺少记录的任务','任务|缺少的记录|核实对象','逐项注明待核实的内容'],
+['学习记录核对表','对照平台检查学习记录','日期|实际活动|平台记录','所有差异都已标明'],
+['进度计划表','根据已核实的情况安排下一步','当前进度|下个目标|检查日期','目标有完成日期和检查方式']]
+let page=1,group=0,pageNumber=1,search='',kind='',method='',students=[],q,rows=[],current
+const groups=['课程 A · 批次 01','课程 A · 批次 02','课程 B · 批次 01']
+const sum=a=>a.reduce((s,n)=>s+n,0)
+function build(){
+ students=Array.from({length:[80,56,64][group]},(_,i)=>{
+ const k=i+group*37,missing=group!==1&&(i===0||i%7===4),silent=i===1||i%9===0
+ const clicks=[22+k%17,14+k*7%31,9+k*3%23,silent?0:8+k*11%36]
+ if(i===0)clicks.splice(0,4,42,27,13,0)
+ if(i===2)clicks.fill(0)
+ const days=clicks.map((v,j)=>!v?0:i<3?1:2+(k*3+j*2)%6)
+ const due=group===1?0:2,late=missing&&i%2===0
+ const scores=due?[i===0?32:i%5===3?34:54+k%41,missing?(late?38:null):i%5===3?32:60+k%35]:[]
+ const prob=i===0?96:i===1?92:i===2?90:missing||silent?57+k*13%32:i%8===3?52+k%11:12+k*7%35
+ return {id:'S'+String(1+i+group*100).padStart(3,'0'),clicks,days,due,missing,late,scores,prob}
+ })
+ const sorted=students.map(s=>sum(s.days)).sort((a,b)=>a-b),x=(sorted.length-1)/4
+ q=sorted[Math.floor(x)]*(1-x%1)+sorted[Math.ceil(x)]*(x%1)
+}
+function analyze(s,r){
+ const overdue=Number(s.missing&&!(r&&s.late)),active=sum(s.days),low=active<q
+ const grades=r?s.scores.filter(v=>v!==null):[],score=grades.length?sum(grades)/grades.length:null
+ const weak=score!==null&&score<40,silent=!s.clicks[3],rule=!!overdue||silent,model=s.prob>=50
+ const tags=[]
+ if(overdue)tags.push(0)
+ if(weak)tags.push(low?3:2)
+ if(low||silent)tags.push(1)
+ if(!tags.length)tags.push(!s.due||(r&&score===null)?4:5)
+ const profile=score===null?'证据不足':weak?low?'双低':'仅掌握偏低':low?'仅投入偏低':'均未偏低'
+ const reasons=['有 '+overdue+' 份作业到期未交',silent?'第 4 周没有点击记录':'活跃 '+active+' 天，低于本批次第 25 百分位数 '+q+' 天','阶段掌握度为 '+score+' 分，低于 40 分','活跃 '+active+' 天，低于 '+q+' 天，且掌握度仅 '+score+' 分','前 4 周没有到期作业','活跃 '+active+' 天，已提交 '+s.due+' 份作业']
+ return {...s,active,overdue,score,rule,model,profile,tags,type:tags[0],reason:tags.map(t=>reasons[t]).join('，')}
+}
+const bar=(n,c)=>'<div class="track"><i style="--c:'+c+';width:'+n+'%"></i></div>'
+const tag=t=>'<span class="tag" style="--c:'+colors[t]+'">'+types[t]+'</span>'
+const opts=(a,v)=>a.map((s,i)=>'<option '+(v===i?'selected':'')+'>'+s+'</option>').join('')
+const cards=a=>'<div class="cards">'+a.map(([name,n,unit,ic,max],i)=>{
+ const c=[colors[1],colors[3],colors[0],colors[5]][i]
+ return '<div class="card"><span class="muted">'+name+'</span><span class="icon" style="--c:'+c+'">'+icon(ic)+'</span><br><b>'+n+'</b><small>'+unit+'</small>'+(max?bar(100*n/max,c):'')+'</div>'
+}).join('')+'</div>'
+function bars(title,data,max){
+ return '<section class="pad"><h2>'+title+'</h2>'+data.map(([label,n,value,c])=>'<div class="bars">'+label+bar(100*n/max,c)+'<b>'+value+'</b></div>').join('')+'</section>'
+}
+const weeks=['第 1 周','第 2 周','第 3 周','第 4 周']
+const profiles=['均未偏低','仅投入偏低','仅掌握偏低','双低','证据不足']
+function go(i){page=i;pageNumber=1;kind=method=search='';render();scrollTo(0,0)}
+function render(){
+ $('nav').innerHTML=titles.map((t,i)=>'<button class="'+(page===i?'on':'')+'" onclick="go('+i+')">'+icon(i)+t+'</button>').join('')
+ const all=students.map(s=>analyze(s,page===2)),n=all.length
+ const warnings=all.filter(s=>s.rule||s.model).sort((a,b)=>b.prob-a.prob)
+ rows=page===2?all:warnings
+ const count=f=>all.filter(f).length
+ let html='<div class="row"><div><h1>'+titles[page]+'</h1><p>'+(page===2?'回看前 4 周的学习投入与掌握情况，计入后续补交成绩。':'第 4 周预警　·　统计开课第 0 至 27 天的学习记录')+'</p></div><div class="group"><select aria-label="课程与批次" onchange="group=this.selectedIndex;build();go(page)">'+opts(groups,group)+'</select><button class="solid" onclick="help()">预警说明</button></div></div>'
+ if(page!==2)html+=cards([['在读学生',n,'人',3,n],['预警学生',warnings.length,'人',1,n],['到期未交',count(s=>s.overdue),'人',4,n],['本周无点击',count(s=>!s.clicks[3]),'人',5,n]])
+ if(page===0){
+ const visits=weeks.map((w,i)=>count(s=>s.clicks[i]>0))
+ html+='<div class="pair">'+bars('预警主类型分布',types.map((t,i)=>[t,warnings.filter(s=>s.type===i).length,i]).filter(a=>a[1]).map(([t,v,i])=>[t,v,v+' 人',colors[i]]),warnings.length)+bars('每周活跃人数',weeks.map((w,i)=>[w,visits[i],visits[i]+' 人',colors[5]]),n)+'</div>'
+ }
+ if(page===2)html+='<div class="pair">'+bars('学习画像分布',profiles.map((t,i)=>{const v=count(s=>s.profile===t);return [t,v,v+' 人',colors[[5,1,2,3,4][i]]]}),n)+'<section class="pad"><h2>画像判断依据</h2><p class="note">本批次共 '+n+' 人，活跃天数的第 25 百分位数为 '+q+' 天。</p><p>活跃天数低于 '+q+' 天，记为投入偏低。</p><p>阶段掌握度低于 40 分，记为掌握偏低。</p><p>'+(group===1?'本批次前 4 周没有到期作业，掌握度暂无数据。':'两份作业各占 50%，仅计算有效成绩。没有有效成绩时单列为证据不足。')+'</p></section></div>'
+ const choices=page===2?profiles:types.filter((t,i)=>rows.some(s=>s.type===i))
+ main.innerHTML=html+'<section><div class="row pad"><h2>'+(page===2?'学生画像':page===0?'风险概率最高的学生':'预警学生')+'　<small id="count"></small></h2>'+(page===0?'<button class="link" onclick="go(1)">完整名单 '+icon(6)+'</button>':'<div class="group"><input type="search" placeholder="搜索学生编号" aria-label="搜索学生编号" oninput="search=this.value;pageNumber=1;table()"><select aria-label="分类" onchange="kind=this.selectedIndex?this.value:&quot;&quot;;pageNumber=1;table()"><option>全部'+(page===2?'画像':'类型')+'</option>'+opts(choices,choices.indexOf(kind))+'</select>'+(page===1?'<select aria-label="预警方式" onchange="method=this.selectedIndex;pageNumber=1;table()">'+opts(['全部方式','规则预警','模型预警','两者均触发'],method)+'</select>':'')+'<button onclick="go(page)">重置</button></div>')+'</div><div id="list"></div></section><footer>演示数据　·　风险概率为模拟值，预警阈值暂设为 50%</footer>'
+ if($('input[type=search]'))$('input[type=search]').value=search
+ table()
+}
+function mark(v){return v?'<span class="yes">触发</span>':'<span class="muted">未触发</span>'}
+function table(){
+ const r=page===2,a=rows.filter(s=>s.id.includes(search.trim())&&(!kind||kind===(r?s.profile:types[s.type]))&&(!method||[true,s.rule,s.model,s.model&&s.rule][method]))
+ const size=page?8:4,end=Math.ceil(a.length/size)
+ $('#count').textContent=page?'共 '+a.length+' 人':''
+ const heads=r?['学生编号','活跃天数','阶段掌握度','学习画像','主类型','操作']:['学生编号','风险概率 ↓','规则预警','模型预警','主类型','附加标签','操作']
+ $('#list').innerHTML='<div class="scroll"><table><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+a.slice((pageNumber-1)*size,pageNumber*size).map(s=>{
+ const cells=r?[s.active+' 天',s.score===null?'暂无数据':s.score+' 分',s.profile,tag(s.type)]:['<div class="group"><b>'+s.prob+'%</b>'+bar(s.prob,s.prob>=80?'#eb6264':'#efa344')+'</div>',mark(s.rule),mark(s.model),tag(s.type),s.tags.slice(1).map(tag).join(' ')||'—']
+ return '<tr><td><b>'+s.id+'</b></td>'+cells.map(x=>'<td>'+x+'</td>').join('')+'<td><button class="link" onclick="report('+students.findIndex(x=>x.id===s.id)+','+r+')">查看报告 '+icon(6)+'</button></td></tr>'
+ }).join('')+'</tbody></table></div>'+(!a.length?'<center class="pad">没有符合条件的学生</center>':page?'<div class="row pad pages"><small>第 '+pageNumber+' / '+end+' 页</small><div class="group"><button onclick="pageNumber--;table()" '+(pageNumber===1?'disabled':'')+'>上一页</button><button onclick="pageNumber++;table()" '+(pageNumber===end?'disabled':'')+'>下一页</button></div></div>':'')
+}
+function report(i,r){
+ const s=analyze(students[i],r),rate=s.due?100*(s.due-Number(s.missing))/s.due:null
+ current=s.id
+ const submissions=[0,+!!s.due,0,Number(!!s.due&&!s.missing)]
+ main.innerHTML='<button class="link" onclick="render()">← 返回'+titles[page]+'</button><div class="row" style="margin-top:14px"><div><h1>'+s.id+' 个人报告</h1><p>'+groups[group]+'　·　'+(r?'学习画像　'+s.profile:'模拟风险概率 '+s.prob+'%　·　规则'+(s.rule?'已':'未')+'触发　·　模型'+(s.model?'已':'未')+'触发')+'</p></div><div class="group"><button class="'+(!r?'solid':'')+'" onclick="report('+i+',false)">第 4 周</button><button class="'+(r?'solid':'')+'" onclick="report('+i+',true)">个人阶段回顾</button></div></div>'+
+ cards([['活跃天数',s.active,'天',2],['到期未交',s.overdue,'份',1],['按时提交率',rate===null?'—':rate,rate===null?'暂无数据':'%',4],r?['阶段掌握度',s.score??'—',s.score===null?'暂无数据':'分',5]:['总点击量',sum(s.clicks),'次',5]])+
+ '<section class="pad"><div class="group"><h2>判断依据</h2>'+s.tags.map(tag).join(' ')+'</div><p>'+(r&&s.late?'第 5 周已补交 1 份作业，按时提交率保持不变。':'')+s.reason+'。</p></section><div class="pair">'+bars('每周点击与提交　<small>前 4 周</small>',weeks.map((w,j)=>[w+' · '+s.clicks[j]+' 次',s.clicks[j],'提交 '+submissions[j]+' 份',colors[5]]),Math.max(1,...s.clicks))+
+ '<section class="pad"><h2>个性化学习路径</h2>'+paths[s.type].map((id,j)=>'<div class="step"><span class="icon">0'+(j+1)+'</span><div><strong>'+resources[id][0]+'</strong><p>'+resources[id][1]+'</p><small>依据　'+s.reason+'</small></div><button onclick="resource('+id+')">打开模板</button></div>').join('')+'</section></div>'
+ scrollTo(0,0)
+}
+function popup(name,body){
+ modal.innerHTML='<div class="row"><h2>'+name+'</h2><button onclick="modal.close()">关闭</button></div>'+body
+ modal.showModal()
+}
+function help(){popup('第 4 周预警说明','<p class="note">规则或模型任一触发，学生即进入名单，按风险概率从高到低排序。</p><p>规则预警　开课第 21 至 27 天无点击，或有到期未交作业。</p><p>模型预警　用模拟概率演示，达到 50% 即触发。</p><p>任务拖延优先于参与不足。仅投入偏低不会触发规则预警。阶段回顾会结合成绩和补交记录重新判断。</p>')}
+const notes={}
+function resource(id){
+ const [name,task,fields,done]=resources[id],key=current+'-'+id
+ popup('R'+String(id).padStart(2,'0')+'　'+name,'<p class="note">'+task+'</p><br>'+fields.split('|').map(f=>'<label>'+f+'<input></label>').join('')+'<p>完成标准　'+done+'</p><small>填写内容仅在本次页面打开期间保留。</small>')
+ const inputs=[...modal.querySelectorAll('input')]
+ inputs.forEach((el,i)=>{el.value=notes[key]?.[i]??'';el.oninput=()=>notes[key]=inputs.map(x=>x.value)})
+}
+build()
+render()
+</script></html>
+
+
