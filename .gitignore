@@ -1,0 +1,10 @@
+.venv/
+*.tgz
+oulad.zip
+__pycache__/
+.pytest_cache/
+system/raw/
+system/*.db*
+system/*.new
+system/教师口令.txt
+system/behavior_features.csv

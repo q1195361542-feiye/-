@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知行 · 学习行为分析与个性化系统</title>
+<link rel="stylesheet" href="/static/site.css"><script src="/static/echarts.min.js"></script>
+{% macro grid(head,rows) %}<div class="scroll"><table><tr>{% for h in head.split() %}<th>{{h}}</th>{% endfor %}</tr>{% for row in rows %}<tr>{% for cell in row %}<td>{{cell if cell!=none else '—'}}</td>{% endfor %}</tr>{% endfor %}</table></div>{% endmacro %}
+{% macro cards(labels,values) %}<div class="cards">{% for v in values %}<article>{{labels.split()[loop.index0]}}<strong>{{v}}</strong></article>{% endfor %}</div>{% endmacro %}
+<header><nav><b>◈　知行</b>
+{% if view %}
+{% if teacher %}{% for k,t in [('overview','课程概览'),('warnings','预警名单'),('review','阶段回顾'),('model','实验结果'),('data','数据管理'),('judge','推荐盲评')] %}<a class="{{'on' if view==k}}" href="?course={{course|urlencode}}&view={{k}}">{{t}}</a>{% endfor %}
+{% else %}<a href="?course={{course|urlencode}}">我的首页</a><a href="#study">我的学情</a><a href="#path">学习路径</a><a href="?course={{course|urlencode}}&r=1">阶段回顾</a>{% endif %}
+<form action="/logout" method="post"><button class="ghost">{{'教师' if teacher else x.sid}}　退出</button></form>
+{% else %}学习行为分析与个性化系统{% endif %}</nav></header>
+<main>
+{% if not view %}
+<div class="welcome"><small>知行　 /　学习分析平台</small><h1>从学习记录，到下一步行动</h1><p>查看前四周的学习情况，找到需要关注的任务，跟进每一步进展。</p></div>
+{% if error %}<aside>{{error}}</aside>{% endif %}
+<div class="pair"><section><h2>教师端</h2><p>查看班级趋势、预警名单与学生学习进度。</p><form method="post"><label>教师口令<input name="pin" type="password" placeholder="见程序目录中的教师口令.txt" required></label><button name="role" value="teacher">进入教师端　→</button></form></section>
+<section><h2>学生端</h2><p>查看个人提醒，完成学习路径并保存记录。</p><form method="post"><label>匿名学生编号<input name="sid" placeholder="例如 11391" inputmode="numeric" required></label><button name="role" value="student">进入学生端　→</button></form></section></div>
+{% else %}
+{% set titles={'overview':'课程概览','warnings':'预警名单','review':'阶段回顾','model':'实验结果','data':'数据管理','judge':'推荐盲评','report':'个人报告' if teacher else '我的学习'} %}
+<div class="row"><div><small>{{'教师工作台' if teacher else '学生学习空间'}}　 /　{{'所有批次' if view in ['model','judge','data'] else course}}</small><h1>{{titles[view]}} {% if view=='report' %} · {{x.sid}}{% endif %}</h1></div>
+{% if view in ['overview','warnings','review'] or not teacher %}<form><input type="hidden" name="view" value="{{view}}"><input type="hidden" name="r" value="{{r|int}}"><select name="course" aria-label="选择课程" onchange="this.form.submit()">{% for c in courses %}<option {{'selected' if c==course}}>{{c}}</option>{% endfor %}</select></form>{% elif view=='report' %}<a href="?view={{'review' if r else 'warnings'}}&course={{course|urlencode}}">← 返回名单</a>{% endif %}</div>
+{% if view in ['overview','warnings','review'] %}
+{{cards('在读人数 第4周预警 到期未交 第4周无点击',stats)}}
+{% if view!='warnings' %}<div class="pair"><section><h2>{{'学习画像分布' if r else '预警主类型'}}</h2><div id="donut"></div></section><section><h2>每周活跃人数</h2><div id="weekly"></div></section></div>
+<script>
+const plots=[]
+function plot(id,opt){const chart=echarts.init(document.getElementById(id));plots.push(chart);chart.setOption({animation:false,color:['#078477','#4683d6','#eea338','#946cc4','#d96168','#92a6b7'],tooltip:{},...opt})}
+window.onresize=()=>plots.forEach(c=>c.resize())
+const dist={{dist|tojson}}
+plot('donut',{legend:{orient:'vertical',right:'5%',top:'center',formatter:k=>k+'   '+dist[k]},series:[{type:'pie',radius:['49%','75%'],center:['28%','50%'],label:{show:false},data:Object.entries(dist).map(([name,value])=>({name,value}))}]})
+plot('weekly',{grid:{top:32,left:48,right:16,bottom:35},xAxis:{type:'category',data:['第1周','第2周','第3周','第4周']},yAxis:{type:'value'},series:[{type:'bar',barWidth:'37%',itemStyle:{borderRadius:[6,6,0,0]},label:{show:true,position:'top'},data:{{weekly|tojson}}}]})
+</script>{% endif %}
+<section><div class="row"><h2>{{'全班画像' if r else '第 4 周预警'}} · {{num}} 人</h2>
+{% if view=='overview' %}<a href="?view=warnings&course={{course|urlencode}}">完整名单 →</a>{% else %}
+<form class="line"><input type="hidden" name="course" value="{{course}}"><input type="hidden" name="view" value="{{view}}"><input name="q" value="{{request.args.get('q','')}}" placeholder="搜索学生编号">
+{% for key,options in [('kind',dist),('mode',['规则','模型','共同'])] if not r or key=='kind' %}<select name="{{key}}"><option value="">全部{{'类型' if key=='kind' else '方式'}}</option>{% for v in options %}<option {{'selected' if request.args.get(key)==v}}>{{v}}</option>{% endfor %}</select>{% endfor %}<button>筛选</button><a href="?view={{view}}&course={{course|urlencode}}">重置</a></form>{% endif %}</div>
+<div class="scroll"><table><tr><th>学生编号</th>{% if r %}<th>活跃天数</th><th>掌握度</th><th>画像</th>{% else %}<th>模型概率 ↓</th><th>规则</th><th>模型</th>{% endif %}<th>主类型及附加标签</th><th>操作</th></tr>
+{% for row in rows %}<tr><td>{{row.sid}}</td>{% if r %}<td>{{row.active}}</td><td>{{'%.1f'|format(row.mastery) if row.mastery!=none else '暂无数据'}}</td><td>{{row.profile}}</td>{% else %}<td>{{'%.1f%%'|format(row.prob*100)}}</td><td>{{'触发' if row.rule else '—'}}</td><td>{{'触发' if row.alert else '—'}}</td>{% endif %}
+<td>{% for t in row.tags %}<span class="tag t{{t}}">{{types[t]}}</span>{% endfor %}</td><td><a href="?view=report&course={{course|urlencode}}&sid={{row.sid}}&r={{r|int}}">查看报告 →</a></td></tr>{% else %}<tr><td colspan="6">未找到符合条件的学生</td></tr>{% endfor %}</table></div>
+{% if view!='overview' %}<div class="row"><small>第 {{page}} / {{pages}} 页</small>{% for i in [page-1,page+1] if i>0 and i<=pages %}<a href="?{{dict(request.args,p=i)|urlencode}}">{{'上一页' if i<page else '下一页'}}</a>{% endfor %}</div>{% endif %}</section>
+{% elif view=='report' %}
+{% set link='?view=report&course='+(course|urlencode)+('&sid='+x.sid|string if teacher else '') %}
+<div class="line"><a class="{{'btn' if not r}}" href="{{link}}&r=0">第 4 周</a><a class="{{'btn' if r}}" href="{{link}}&r=1">个人阶段回顾</a><a href="#path">还有 {{3-done}} 步未完成 ↓</a></div>
+{{cards('活跃天数 总点击量 到期未交 按时提交率',[x.active,x.clicks,x.n,'%.0f%%'|format(x.rate*100) if x.rate!=none else '暂无数据'])}}
+<aside><h2>{{label}}</h2>{{x.why}}。{% if r %}<p>阶段掌握度　{{'%.1f 分'|format(x.mastery) if x.mastery!=none else '暂无数据'}}　·　CMA 测验均分　{{'%.1f 分'|format(x.quiz) if x.quiz!=none else '暂无数据'}}　·　第 4 周后补交 {{x.overdue-x.remains}} 份</p>{% elif teacher %}<p>风险概率 {{'%.1f%%'|format(x.prob*100)}}　·　规则{{'已' if x.rule else '未'}}触发　·　模型{{'已' if x.alert else '未'}}触发</p>{% endif %}</aside>
+<div class="pair" id="study">{% for key,title in [('c','每周点击量'),('s','每周提交数')] %}<section><h2>{{title}}</h2><div id="{{key}}"></div></section>{% endfor %}</div>
+<script>
+const charts=[]
+{% for k in ['c','s'] %}
+{
+const chart=echarts.init(document.getElementById('{{k}}'))
+charts.push(chart)
+chart.setOption({animation:false,color:['#078477','#e39435'],tooltip:{trigger:'axis'},legend:{bottom:0},grid:{top:30,bottom:60,left:46,right:16},xAxis:{type:'category',data:['第1周','第2周','第3周','第4周']},yAxis:{type:'value'},series:[{name:'个人',type:'bar',barWidth:28,label:{show:true,position:'top'},data:{{[x[k+'0'],x[k+'1'],x[k+'2'],x[k+'3']]|tojson}}},{name:'同批次中位数',type:'line',data:{{med[k]|tojson}}}]})
+}
+{% endfor %}
+window.onresize=()=>charts.forEach(c=>c.resize())
+</script>
+<section id="path"><div class="row"><h2>个性化学习路径</h2><b>已完成 {{done}} / 3</b></div>
+{% for msg in get_flashed_messages() %}<aside>{{msg}}</aside>{% endfor %}
+{% for id in ids %}{% set step=loop.index %}{% set res=resources[id] %}{% set ans,time=saved.get(step,(['','',''],none)) %}
+<details {{'open' if not teacher and not time and loop.first}}><summary>0{{step}}　{{res[0]}}　<small>{{'已完成 · '+time if time else '待完成'}}</small></summary>
+<p>{{x.why}}。建议{{res[1]}}。</p><p>完成标准　{{res[3]}}</p>
+{% if not teacher %}<form method="post"><input type="hidden" name="step" value="{{step}}">
+{% if id==9 %}<p>自测题　从最近一次作业中选一道错题，合上答案，写出关键概念与完整步骤。再换一个条件重做，比较两次结论。</p>{% endif %}
+<div class="fields">{% for f in res[2].split('|') %}<label>{{f}}<textarea name="f{{loop.index0}}" maxlength="1500" {{'required' if time}}>{{ans[loop.index0]}}</textarea></label>{% endfor %}</div>
+<div class="line"><label><input type="checkbox" name="done" {{'checked' if time}} onchange="this.form.querySelectorAll('textarea').forEach(t=>t.required=this.checked)"> 标记完成</label><button>保存第 {{step}} 步</button></div></form>{% endif %}</details>{% endfor %}</section>
+{% elif view=='data' %}
+<section><div class="row"><h2>OULAD · 七表检查</h2><a class="btn" href="/export">下载行为数据集 ↓</a></div>{{grid('数据表 总行数 完全重复行 缺失单元格',info.checks)}}<p>注册日期缺失 {{info.missing}} 条，已排除。点击记录按日求和，保留相同事件行。活跃天数只统计有点击的日期，无法推断真实登录或视频观看时长。</p><p>第 0 至 27 天为前四周。阶段掌握度计算同期到期、有有效分数且权重大于零的作业加权平均分，含后续补交。结转作业不计入。</p></section>
+{% elif view=='model' %}
+{{cards('训练样本 测试样本 模型阈值 分组交叉验证',[info.train,info.test,'%.2f%%'|format(info.cut*100),'5 折'])}}
+<section><h2>同一测试集 · 第 4 周预警</h2>{{grid('方法 准确率% 精确率% 召回率% F1% 正确排除 误报 漏报 正确预警',info.metrics)}}<p>按学生分组划分，训练集内按 F1 选择阈值。风险组为第 4 周后退课或未通过的选课记录。名单采用两种方法的并集。</p></section>
+<section><h2>行为规律 · 全体选课记录</h2>{{grid('组别 第1周活跃天数 第2周 第3周 第4周 平均点击 按时率%',[['非风险']+info.bands[0][1:],['风险']+info.bands[1][1:]])}}<p>按时率仅统计有到期作业的记录。组间差异不能证明因果关系。</p></section>
+<div class="pair"><section><h2>平台活动点击占比</h2>{{grid('活动 非风险组% 风险组%',info.activities)}}</section><section><h2>标准化后的模型系数</h2><p>其他条件相同，正值表示估计风险随指标上升而增加，负值相反。</p>{% for v in info.coef %}<div class="row"><p>{{['活跃天数','总点击量','第 4 周点击','到期数','按时提交数','按时提交率','到期未交','提交率缺失'][loop.index0]}}</p><b>{{v}}</b></div>{% endfor %}</section></div>
+{% elif view=='judge' %}
+<section><h2>匿名案例 {{j+1}} / {{total}}</h2><p>{{case.why}}。请分别判断两套方案与学生情况是否相符。</p>
+<form method="post"><div class="pair">{% for ids,reason in plans %}{% set start=loop.index0*3 %}<article><h2>方案 {{'AB'[loop.index0]}}</h2><p>{{reason}}</p>{% for id in ids %}<p>{{loop.index}}. {{resources[id][0]}} · {{resources[id][1]}}</p>{% endfor %}{% for title in ['资源切合困难','顺序合理','理由有针对性'] %}<label>{{title}} <select name="{{start+loop.index0}}" required><option value="">请选择</option><option value="1">认可</option><option value="0">不认可</option></select></label>{% endfor %}</article>{% endfor %}</div><button>保存评估并继续</button></form>
+<p>已评 {{summary[0][1] if summary else 0}} / {{total}} 例。重复评价覆盖本例。评价仅反映方案适用性。</p>{% if summary and summary[0][1]==total %}{{grid('方案 例数 资源认可% 顺序认可% 理由认可%',[['个性化']+summary[0][1:]|list,['统一']+summary[1][1:]|list])}}{% endif %}</section>
+{% endif %}{% endif %}
+<footer>知行　·　The Open University / OULAD　·　本地教学演示</footer></main></html>
